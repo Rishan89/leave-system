@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Security Groups -->
+    <record id="module_category_school" model="ir.module.category">
+        <field name="name">School</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_school_student" model="res.groups">
+        <field name="name">Student</field>
+        <field name="category_id" ref="module_category_school"/>
+        <field name="comment">Students can create and view their own leave requests</field>
+    </record>
+
+    <record id="group_school_teacher" model="res.groups">
+        <field name="name">Teacher/Principal</field>
+        <field name="category_id" ref="module_category_school"/>
+        <field name="implied_ids" eval="[(4, ref('group_school_student'))]"/>
+        <field name="comment">Teachers can view all leave requests and approve/reject them</field>
+    </record>
+
+    <!-- Record Rules -->
+    <record id="school_leave_request_student_rule" model="ir.rule">
+        <field name="name">Student: Own Leave Requests</field>
+        <field name="model_id" ref="model_school_leave_request"/>
+        <field name="domain_force">[('student_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_student'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_leave_request_teacher_rule" model="ir.rule">
+        <field name="name">Teacher: All Leave Requests</field>
+        <field name="model_id" ref="model_school_leave_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Sequence for Leave Request Reference -->
+    <record id="seq_school_leave_request" model="ir.sequence">
+        <field name="name">School Leave Request</field>
+        <field name="code">school.leave.request</field>
+        <field name="prefix">SLR/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

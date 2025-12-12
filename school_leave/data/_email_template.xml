@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Email Template for Leave Approval -->
+        <record id="email_template_leave_approved" model="mail.template">
+            <field name="name">Leave Request Approved</field>
+            <field name="model_id" ref="school_leave.model_school_leave_request"/>
+            <field name="subject">Your Leave Request {{ object.name }} has been Approved</field>
+            <field name="email_from">{{ (object.approver_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.student_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #28a745;">Leave Request Approved</h2>
+                    <p>Dear {{ object.student_id.name }},</p>
+                    <p>Your leave request has been <strong style="color: #28a745;">APPROVED</strong>.</p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                        <h3 style="margin-top: 0;">Leave Details:</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 5px;"><strong>Reference:</strong></td>
+                                <td style="padding: 5px;">{{ object.name }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Class:</strong></td>
+                                <td style="padding: 5px;">{{ object.class_id }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>From:</strong></td>
+                                <td style="padding: 5px;">{{ format_date(object.leave_from) }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>To:</strong></td>
+                                <td style="padding: 5px;">{{ format_date(object.leave_to) }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Reason:</strong></td>
+                                <td style="padding: 5px;">{{ object.reason }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Approved By:</strong></td>
+                                <td style="padding: 5px;">{{ object.approver_id.name }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Approval Date:</strong></td>
+                                <td style="padding: 5px;">{{ format_datetime(object.approval_date, tz=object.approver_id.tz, dt_format='short') }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <p>If you have any questions, please contact your teacher or school administration.</p>
+                    
+                    <p>Best regards,<br/>
+                    School Administration</p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

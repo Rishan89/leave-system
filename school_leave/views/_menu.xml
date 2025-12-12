@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_school_root" 
+              name="School" 
+              sequence="10"/>
+
+    <menuitem id="menu_school_leave_requests" 
+              name="Leave Requests" 
+              parent="menu_school_root" 
+              action="action_school_leave_request" 
+              sequence="10"/>
+</odoo>

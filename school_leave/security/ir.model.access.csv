@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_leave_request_student,access_school_leave_request_student,model_school_leave_request,group_school_student,1,1,1,0
+access_school_leave_request_teacher,access_school_leave_request_teacher,model_school_leave_request,group_school_teacher,1,1,1,1
